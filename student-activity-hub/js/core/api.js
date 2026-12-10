@@ -88,7 +88,17 @@
         headers,
       });
 
-      const payload = await response.json().catch(() => null);
+      const rawText = await response.text();
+      let payload = null;
+      let parseFailed = false;
+
+      if (rawText && rawText.trim() !== '') {
+        try {
+          payload = JSON.parse(rawText);
+        } catch {
+          parseFailed = true;
+        }
+      }
 
       if (!response.ok) {
         if (response.status === 401 && !endpoint.startsWith('/auth/') && !_retried) {
@@ -109,16 +119,37 @@
           }, 800);
         }
 
-        const message = (payload && payload.message) || `Terjadi kesalahan server (HTTP ${response.status}).`;
+        const fallbackMsg = parseFailed
+          ? `Respons server tidak valid (bukan JSON) [HTTP ${response.status}].`
+          : `Terjadi kesalahan server (HTTP ${response.status}).`;
+        const message = (payload && typeof payload === 'object' && payload.message) || fallbackMsg;
         const error = new Error(message);
         error.status = response.status;
         error.data = payload;
         throw error;
       }
 
+      if (parseFailed || !payload || typeof payload !== 'object') {
+        const invalidErr = new Error(
+          rawText && rawText.trim() !== ''
+            ? `Respons backend tidak berformat JSON yang valid (HTTP ${response.status}).`
+            : `Backend mengembalikan respons kosong (HTTP ${response.status}).`
+        );
+        invalidErr.status = 502;
+        invalidErr.rawBody = rawText;
+        throw invalidErr;
+      }
+
+      if (payload.success === false) {
+        const bizErr = new Error(payload.message || 'Permintaan ditolak oleh server.');
+        bizErr.status = response.status;
+        bizErr.data = payload;
+        throw bizErr;
+      }
+
       return payload;
     } catch (err) {
-      if (err instanceof TypeError) {
+      if (err && (err.name === 'TypeError' || err instanceof TypeError)) {
         const netErr = new Error('Gagal terhubung ke server API Student Activity Hub. Periksa koneksi atau status server.');
         netErr.status = 503;
         throw netErr;
@@ -274,9 +305,13 @@
           method: 'POST',
           body: JSON.stringify(body),
         });
-        if (res.success && res.data) {
-          this.setSession(res.data.token, res.data.user, res.data.refresh_token);
+        if (!res || res.success !== true || !res.data || !res.data.token || !res.data.user) {
+          const msg = res && res.success === false && res.message
+            ? res.message
+            : 'Login gagal: data sesi atau profil pengguna tidak lengkap dari server.';
+          throw new Error(msg);
         }
+        this.setSession(res.data.token, res.data.user, res.data.refresh_token);
         return res;
       },
       async register(payload) {
@@ -284,9 +319,13 @@
           method: 'POST',
           body: JSON.stringify(payload),
         });
-        if (res.success && res.data) {
-          this.setSession(res.data.token, res.data.user, res.data.refresh_token);
+        if (!res || res.success !== true || !res.data || !res.data.token || !res.data.user) {
+          const msg = res && res.success === false && res.message
+            ? res.message
+            : 'Registrasi gagal: data sesi atau profil tidak diterima lengkap dari server.';
+          throw new Error(msg);
         }
+        this.setSession(res.data.token, res.data.user, res.data.refresh_token);
         return res;
       },
     },
