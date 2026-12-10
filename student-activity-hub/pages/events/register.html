@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrasi Event — Student Activity Hub (SAH) IBI Kosgoro 1957</title>
+  <link rel="icon" type="image/png" href="../../assets/img/logo-ibi-k57.png">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/layout.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/pages.css">
+</head>
+<body class="sah-page" data-root="../..">
+  <header id="sahHeader"></header>
+
+  <main class="sah-main">
+    <div class="sah-container sah-container--narrow sah-stack-lg">
+      <nav class="sah-breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Daftar Event</a>
+        <span aria-hidden="true">/</span>
+        <a id="backToDetailLink" href="index.html">Detail Event</a>
+        <span aria-hidden="true">/</span>
+        <span>Konfirmasi Registrasi</span>
+      </nav>
+
+      <div class="sah-stack-xs">
+        <span class="sah-kicker">Langkah Pendaftaran</span>
+        <h1 class="sah-h1">Registrasi Event Mahasiswa</h1>
+        <p class="sah-text-sm sah-text-muted">Periksa rincian kegiatan dan identitas peserta sebelum menerbitkan kode tiket unik Anda.</p>
+      </div>
+
+      <div id="registrationPageContent"></div>
+    </div>
+  </main>
+
+  <footer id="sahFooter"></footer>
+
+  <script src="../../js/core/utils.js"></script>
+  <script src="../../js/core/api.js"></script>
+  <script src="../../js/components/ui.js"></script>
+  <script src="../../js/components/shell.js"></script>
+  <script src="../../js/pages/event-register.js"></script>
+</body>
+</html>

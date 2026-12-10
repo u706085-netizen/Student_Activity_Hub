@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Activity Hub (SAH) — IBI Kosgoro 1957</title>
+  <meta name="description" content="Student Activity Hub (SAH) adalah platform resmi manajemen kegiatan mahasiswa IBI Kosgoro 1957 untuk menemukan event, mendaftar, dan mengelola e-ticket kampus.">
+  <link rel="icon" type="image/png" href="assets/img/logo-ibi-k57.png">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="sah-page" data-root=".">
+  <header id="sahHeader"></header>
+
+  <main style="flex: 1 0 auto;">
+    <!-- Hero Section -->
+    <section class="sah-hero-section">
+      <div class="sah-container sah-split-7-5" style="align-items: center;">
+        <div class="sah-stack-lg">
+          <div class="sah-stack-sm">
+            <span class="sah-badge sah-badge--navy" style="align-self: flex-start;">
+              <span class="sah-badge__dot" aria-hidden="true"></span>
+              IBI Kosgoro 1957 &middot; Platform Kegiatan Mahasiswa
+            </span>
+            <h1 class="sah-h-display">
+              Temukan, Daftar, dan Kelola Kegiatan Kampus dalam Satu Tempat.
+            </h1>
+            <p class="sah-text-muted" style="max-width: 58ch; font-size: 1rem;">
+              <strong>Student Activity Hub (SAH)</strong> membantu civitas akademika IBI Kosgoro 1957 menjelajahi agenda seminar, workshop, dan kegiatan organisasi kemahasiswaan, memperoleh kode tiket unik, serta mencatat presensi secara akurat.
+            </p>
+            <p class="sah-kicker" style="color: var(--color-navy); letter-spacing: 0.12em;">
+              Discover. Participate. Grow.
+            </p>
+          </div>
+
+          <div class="sah-row sah-row--wrap" id="heroActionArea">
+            <a href="pages/events/index.html" class="sah-btn sah-btn--primary sah-btn--lg">
+              Jelajahi Daftar Event
+            </a>
+            <a href="register.html" class="sah-btn sah-btn--secondary sah-btn--lg">
+              Daftar Akun Mahasiswa
+            </a>
+          </div>
+        </div>
+
+        <aside class="sah-hero-summary-card" aria-label="Keunggulan platform SAH">
+          <div class="sah-stack-xs">
+            <span class="sah-kicker" style="color: var(--color-soft-blue);">Tata Kelola Terpadu</span>
+            <h2 class="sah-h2" style="color: #FFFFFF;">Standar Layanan Kegiatan Kampus</h2>
+          </div>
+
+          <div class="sah-stack-sm">
+            <div class="sah-hero-summary-item">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <div>
+                <p style="font-weight:700;font-size:0.9rem;">Deteksi Bentrok Jadwal Otomatis</p>
+                <p style="font-size:0.8rem;color:var(--color-text-on-navy-muted);">Sistem memastikan Anda tidak mendaftar dua kegiatan dengan jadwal yang bertabrakan.</p>
+              </div>
+            </div>
+
+            <div class="sah-hero-summary-item">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/></svg>
+              <div>
+                <p style="font-weight:700;font-size:0.9rem;">Kode Tiket Unik Berbasis Teks</p>
+                <p style="font-size:0.8rem;color:var(--color-text-on-navy-muted);">Setiap pendaftaran menerbitkan kode unik <span class="sah-mono">SAH-XXXXXX</span> satu kali pakai untuk validasi panitia.</p>
+              </div>
+            </div>
+
+            <div class="sah-hero-summary-item">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              <div>
+                <p style="font-weight:700;font-size:0.9rem;">Otorisasi Role & Kuota Presisi</p>
+                <p style="font-size:0.8rem;color:var(--color-text-on-navy-muted);">Hak akses terpisah antara Mahasiswa, Panitia penugasan, dan Admin Kemahasiswaan.</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Featured Upcoming Events -->
+    <section class="sah-container" style="padding-block: var(--space-12);">
+      <div class="sah-stack-lg">
+        <div class="sah-row--between sah-row--wrap">
+          <div class="sah-stack-xs">
+            <span class="sah-kicker">Agenda Kampus Terkini</span>
+            <h2 class="sah-h1">Event Mahasiswa Mendatang</h2>
+          </div>
+          <a href="pages/events/index.html" class="sah-btn sah-btn--secondary sah-btn--sm">
+            Lihat Semua Event &rarr;
+          </a>
+        </div>
+
+        <div id="landingEventsContainer"></div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section style="background-color: var(--color-surface); border-top: 1px solid var(--color-border); padding-block: var(--space-12);">
+      <div class="sah-container sah-stack-lg">
+        <div class="sah-stack-xs">
+          <span class="sah-kicker">Alur Partisipasi</span>
+          <h2 class="sah-h1">Tiga Langkah Mengikuti Kegiatan</h2>
+        </div>
+
+        <div class="sah-grid-3">
+          <article class="sah-card sah-card--pad-md sah-stack-sm">
+            <span class="sah-step-num">1</span>
+            <h3 class="sah-h3">Temukan Agenda</h3>
+            <p class="sah-text-sm sah-text-muted">Telusuri seminar, lokakarya, dan kegiatan unit kemahasiswaan berdasarkan kategori serta kuota kursi yang tersedia.</p>
+          </article>
+
+          <article class="sah-card sah-card--pad-md sah-stack-sm">
+            <span class="sah-step-num">2</span>
+            <h3 class="sah-h3">Registrasi Tervalidasi</h3>
+            <p class="sah-text-sm sah-text-muted">Masuk dengan akun mahasiswa IBI Kosgoro 1957 untuk mendaftar. Sistem memeriksa kuota, duplikasi, dan bentrok jadwal secara otomatis.</p>
+          </article>
+
+          <article class="sah-card sah-card--pad-md sah-stack-sm">
+            <span class="sah-step-num">3</span>
+            <h3 class="sah-h3">Check-in Kode Unik</h3>
+            <p class="sah-text-sm sah-text-muted">Tunjukkan kode tiket unik Anda dari halaman Tiket Saya kepada panitia di lokasi untuk pencatatan kehadiran resmi.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="sahFooter"></footer>
+
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/api.js"></script>
+  <script src="js/components/ui.js"></script>
+  <script src="js/components/shell.js"></script>
+  <script src="js/pages/landing.js"></script>
+</body>
+</html>

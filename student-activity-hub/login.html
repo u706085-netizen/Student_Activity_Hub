@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk — Student Activity Hub (SAH) IBI Kosgoro 1957</title>
+  <link rel="icon" type="image/png" href="assets/img/logo-ibi-k57.png">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="sah-page" data-root=".">
+  <header id="sahHeader"></header>
+
+  <main class="sah-auth-main">
+    <section class="sah-auth-shell" aria-label="Formulir masuk Student Activity Hub">
+      <div class="sah-auth-aside">
+        <div class="sah-stack-md">
+          <div class="sah-row">
+            <img src="assets/img/logo-ibi-k57.png" alt="Logo IBI Kosgoro 1957" style="width:44px;height:44px;background:#fff;border-radius:10px;padding:4px;object-fit:contain;">
+            <div>
+              <p style="font-weight:800;font-size:1rem;">Student Activity Hub</p>
+              <p style="font-size:0.75rem;color:var(--color-soft-blue);">IBI Kosgoro 1957</p>
+            </div>
+          </div>
+
+          <div class="sah-stack-xs" style="margin-top:8px;">
+            <h1 class="sah-h1" style="color:#FFFFFF;">Portal Terpadu Civitas Akademika</h1>
+            <p id="asideRoleDescription" style="font-size:0.875rem;color:var(--color-text-on-navy-muted);line-height:1.6;">
+              Masuk dengan akun Mahasiswa untuk menemukan kegiatan kampus, mendaftar event, dan mengakses e-ticket resmi Anda.
+            </p>
+          </div>
+
+          <div class="sah-stack-xs" style="margin-top:4px;">
+            <div class="sah-hero-summary-item">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+              <div>
+                <p style="font-weight:700;font-size:0.85rem;">Autentikasi Supabase & RBAC</p>
+                <p style="font-size:0.78rem;color:var(--color-text-on-navy-muted);">Sesi terautentikasi Supabase Auth dan hak akses peran diverifikasi langsung dari basis data.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sah-stack-xs" style="padding-top:16px;border-top:1px solid rgba(169,190,219,0.2);">
+          <p style="font-size:0.75rem;font-weight:700;color:var(--color-soft-blue);letter-spacing:0.06em;text-transform:uppercase;">Discover. Participate. Grow.</p>
+          <p style="font-size:0.78rem;color:var(--color-text-on-navy-muted);">Akses terpisah untuk Mahasiswa, Panitia Event, dan Administrator Kemahasiswaan.</p>
+        </div>
+      </div>
+
+      <div class="sah-auth-form-pane sah-stack-md">
+        <div class="sah-stack-xs">
+          <span class="sah-kicker">Autentikasi Akun</span>
+          <h2 id="loginPortalHeading" class="sah-h1">Login Mahasiswa</h2>
+          <p id="loginPortalSub" class="sah-text-sm sah-text-muted">Pilih peran akses Anda lalu masuk menggunakan email dan kata sandi.</p>
+        </div>
+
+        <!-- Pilihan Jenis Akses Login -->
+        <div class="sah-tabs" id="loginRoleTabs" role="tablist" aria-label="Pilihan akses login" style="width:100%;display:grid;grid-template-columns:repeat(3,1fr);">
+          <button type="button" class="sah-tab is-active" data-login-role="mahasiswa" role="tab" aria-selected="true">Mahasiswa</button>
+          <button type="button" class="sah-tab" data-login-role="panitia" role="tab" aria-selected="false">Panitia</button>
+          <button type="button" class="sah-tab" data-login-role="admin" role="tab" aria-selected="false">Admin</button>
+        </div>
+
+        <div id="loginErrorAlert" class="sah-alert sah-alert--danger is-hidden" role="alert">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span id="loginErrorText"></span>
+        </div>
+
+        <form id="loginForm" class="sah-stack-sm" novalidate>
+          <div class="sah-field">
+            <label for="loginIdentifier" class="sah-label">
+              <span id="loginIdentifierLabel">Email Mahasiswa</span>
+              <span class="sah-label__hint">Wajib diisi</span>
+            </label>
+            <input type="email" id="loginIdentifier" name="email" class="sah-input" autocomplete="email" required placeholder="nama@studentactivityhub.com">
+          </div>
+
+          <div class="sah-field">
+            <label for="loginPassword" class="sah-label">
+              <span>Kata Sandi</span>
+            </label>
+            <div class="sah-input-group">
+              <input type="password" id="loginPassword" name="password" class="sah-input" autocomplete="current-password" required placeholder="Masukkan kata sandi">
+              <button type="button" id="toggleLoginPassword" class="sah-input-group__action" aria-label="Tampilkan kata sandi">Lihat</button>
+            </div>
+          </div>
+
+          <button type="submit" id="btnLoginSubmit" class="sah-btn sah-btn--primary sah-btn--lg sah-btn--block" style="margin-top:4px;">
+            Masuk Sebagai Mahasiswa
+          </button>
+        </form>
+
+        <!-- Informasi Akun Demo Mahasiswa (Hanya untuk Mahasiswa) -->
+        <div id="demoAccountBox" class="sah-card--tint sah-card--pad-sm sah-stack-xs">
+          <div class="sah-row--between sah-row--wrap">
+            <p class="sah-text-xs" style="font-weight:700;color:var(--color-navy-dark);">
+              Gunakan akun demo untuk mencoba Student Activity Hub.
+            </p>
+            <button type="button" id="btnUseDemoAccount" class="sah-btn sah-btn--secondary sah-btn--sm">
+              Gunakan Akun Demo
+            </button>
+          </div>
+          <div class="sah-text-xs sah-text-muted" style="line-height:1.5;">
+            <div>Email: <strong class="sah-mono" style="color:var(--color-text-primary);">demo@studentactivityhub.com</strong></div>
+            <div>Password: <strong class="sah-mono" style="color:var(--color-text-primary);">SAHdemo2026!</strong></div>
+          </div>
+        </div>
+
+        <div id="staffProvisionNotice" class="sah-alert sah-alert--info is-hidden" style="font-size:0.8rem;">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span id="staffProvisionText">Akun Panitia dibuat dan ditugaskan oleh Administrator Kemahasiswaan.</span>
+        </div>
+
+        <div id="studentRegisterHint" style="padding-top:12px;border-top:1px solid var(--color-border);font-size:0.875rem;">
+          <p class="sah-text-muted">
+            Mahasiswa baru belum memiliki akun?
+            <a href="register.html" style="color:var(--color-navy);font-weight:700;text-decoration:underline;">Daftar Akun Mahasiswa</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="sahFooter"></footer>
+
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/api.js"></script>
+  <script src="js/components/ui.js"></script>
+  <script src="js/components/shell.js"></script>
+  <script src="js/pages/auth-login.js"></script>
+</body>
+</html>

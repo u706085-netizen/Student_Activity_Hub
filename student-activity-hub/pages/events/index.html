@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Event — Student Activity Hub (SAH) IBI Kosgoro 1957</title>
+  <link rel="icon" type="image/png" href="../../assets/img/logo-ibi-k57.png">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/layout.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/pages.css">
+</head>
+<body class="sah-page" data-root="../..">
+  <header id="sahHeader"></header>
+
+  <main class="sah-main">
+    <div class="sah-container sah-stack-lg">
+      <!-- Page Header -->
+      <div class="sah-page-head">
+        <div class="sah-stack-xs">
+          <span class="sah-kicker">Direktori Kegiatan Kampus</span>
+          <h1 class="sah-h1">Daftar Event Mahasiswa</h1>
+          <p class="sah-text-sm sah-text-muted">Temukan seminar, workshop, dan agenda kemahasiswaan resmi IBI Kosgoro 1957.</p>
+        </div>
+        <span id="eventsCountBadge" class="sah-badge sah-badge--navy">Memuat...</span>
+      </div>
+
+      <!-- Search & Filter Toolbar -->
+      <div class="sah-card sah-card--pad-sm sah-stack-sm">
+        <div class="sah-toolbar">
+          <div class="sah-input-group" style="flex:1;max-width:440px;">
+            <svg class="sah-input-group__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input type="search" id="eventSearchInput" class="sah-input sah-input--with-icon" placeholder="Cari judul kegiatan, penyelenggara, atau lokasi...">
+          </div>
+
+          <label class="sah-row sah-text-xs" style="font-weight:600;cursor:pointer;user-select:none;">
+            <input type="checkbox" id="onlyOpenCheckbox" style="width:16px;height:16px;accent-color:var(--color-navy);">
+            <span>Hanya tampilkan pendaftaran yang masih buka</span>
+          </label>
+        </div>
+
+        <div id="categoryChips" class="sah-chip-list" aria-label="Filter kategori event">
+          <button type="button" class="sah-chip is-active" data-category="ALL">Semua Kategori</button>
+        </div>
+      </div>
+
+      <!-- Event Grid Container -->
+      <div id="eventsGridContainer"></div>
+    </div>
+  </main>
+
+  <footer id="sahFooter"></footer>
+
+  <script src="../../js/core/utils.js"></script>
+  <script src="../../js/core/api.js"></script>
+  <script src="../../js/components/ui.js"></script>
+  <script src="../../js/components/shell.js"></script>
+  <script src="../../js/pages/events-list.js"></script>
+</body>
+</html>

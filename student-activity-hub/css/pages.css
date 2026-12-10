@@ -1,0 +1,266 @@
+/* ==========================================================================
+   STUDENT ACTIVITY HUB (SAH) — Page-Specific Polish & Supporting Styles
+   ========================================================================== */
+
+/* Header User Chip & Avatar */
+.sah-header-desktop-auth {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .sah-header-desktop-auth {
+    display: inline-flex;
+  }
+}
+
+.sah-user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px 4px 4px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-subtle);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.sah-user-chip:hover {
+  border-color: var(--color-soft-blue);
+  background-color: var(--color-light-blue);
+}
+
+.sah-user-chip__meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  text-align: left;
+}
+
+.sah-user-chip__name {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sah-user-chip__sub {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.sah-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-navy);
+  color: var(--color-text-on-navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: var(--text-md);
+  flex-shrink: 0;
+}
+
+.sah-avatar--sm {
+  width: 30px;
+  height: 30px;
+  font-size: 0.7rem;
+}
+
+.sah-avatar--lg {
+  width: 68px;
+  height: 68px;
+  font-size: var(--text-xl);
+}
+
+/* --------------------------------------------------------------------------
+   Landing Page Hero & Academic Feature Blocks
+   -------------------------------------------------------------------------- */
+.sah-hero-section {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding-block: var(--space-10) var(--space-12);
+}
+
+@media (min-width: 1024px) {
+  .sah-hero-section {
+    padding-block: var(--space-12) var(--space-16);
+  }
+}
+
+.sah-hero-summary-card {
+  background-color: var(--color-navy-dark);
+  color: var(--color-text-on-navy);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  box-shadow: var(--shadow-md);
+}
+
+@media (min-width: 768px) {
+  .sah-hero-summary-card {
+    padding: var(--space-8);
+  }
+}
+
+.sah-hero-summary-item {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(169, 190, 219, 0.2);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.sah-hero-summary-item svg {
+  width: 20px;
+  height: 20px;
+  color: var(--color-soft-blue);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.sah-step-num {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-light-blue);
+  color: var(--color-navy);
+  font-weight: 800;
+  font-size: var(--text-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Event Detail Page & Tier Selector
+   -------------------------------------------------------------------------- */
+.sah-detail-banner {
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  min-height: 200px;
+  max-height: 340px;
+  background-color: var(--color-navy-dark);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+
+.sah-detail-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sah-meta-tile {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.sah-meta-tile__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-light-blue);
+  color: var(--color-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sah-meta-tile__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.sah-tier-option {
+  width: 100%;
+  text-align: left;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-border);
+  background-color: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.sah-tier-option:hover {
+  border-color: var(--color-soft-blue);
+}
+
+.sah-tier-option.is-selected {
+  border-color: var(--color-navy);
+  background-color: var(--color-light-blue);
+}
+
+/* --------------------------------------------------------------------------
+   Gate Validator Input & Manifest Items (Panitia Dashboard)
+   -------------------------------------------------------------------------- */
+.sah-gate-code-input {
+  height: 50px;
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.sah-manifest-row {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.sah-manifest-row:hover {
+  border-color: var(--color-soft-blue);
+  background-color: var(--color-surface-subtle);
+}
+
+.sah-manifest-row--clickable {
+  cursor: pointer;
+}
+
+/* Filter Toolbar */
+.sah-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .sah-toolbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.sah-divider {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 0;
+}

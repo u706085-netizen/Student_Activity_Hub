@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Mahasiswa — Student Activity Hub (SAH) IBI Kosgoro 1957</title>
+  <link rel="icon" type="image/png" href="../../assets/img/logo-ibi-k57.png">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/layout.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/pages.css">
+</head>
+<body class="sah-page" data-root="../..">
+  <header id="sahHeader"></header>
+
+  <main class="sah-main">
+    <div class="sah-container sah-stack-lg">
+      <!-- Greeting Banner -->
+      <section class="sah-page-head">
+        <div class="sah-stack-xs">
+          <span class="sah-kicker">Portal Mahasiswa &middot; IBI Kosgoro 1957</span>
+          <h1 id="studentGreeting" class="sah-h1">Selamat Datang</h1>
+          <p id="studentSubtitle" class="sah-text-sm sah-text-muted">Memuat informasi akademik Anda...</p>
+        </div>
+
+        <div class="sah-row sah-row--wrap">
+          <a href="../events/index.html" class="sah-btn sah-btn--primary sah-btn--sm">Cari Event Baru</a>
+          <a href="tickets.html" class="sah-btn sah-btn--secondary sah-btn--sm">Lihat Semua Tiket</a>
+        </div>
+      </section>
+
+      <!-- KPI Summary -->
+      <section class="sah-grid-3" aria-label="Ringkasan aktivitas mahasiswa">
+        <div class="sah-kpi-card">
+          <span class="sah-kpi-card__label">Tiket Aktif</span>
+          <span id="statActiveCount" class="sah-kpi-card__value">0</span>
+          <span class="sah-kpi-card__hint">Siap digunakan untuk check-in</span>
+        </div>
+        <div class="sah-kpi-card">
+          <span class="sah-kpi-card__label">Total Event Diikuti</span>
+          <span id="statTotalRegistered" class="sah-kpi-card__value">0</span>
+          <span class="sah-kpi-card__hint">Pendaftaran aktif & selesai</span>
+        </div>
+        <div class="sah-kpi-card">
+          <span class="sah-kpi-card__label">Presensi Terverifikasi</span>
+          <span id="statAttendedCount" class="sah-kpi-card__value" style="color:var(--color-success-text);">0</span>
+          <span class="sah-kpi-card__hint">Sudah check-in di lokasi</span>
+        </div>
+      </section>
+
+      <!-- Main Split: Next Active Ticket & Upcoming Events -->
+      <section class="sah-split-5-7">
+        <!-- Left: Featured Next Ticket -->
+        <div class="sah-stack-md">
+          <div class="sah-row--between">
+            <h2 class="sah-h2">Tiket Aktif Terdekat</h2>
+            <a href="tickets.html" class="sah-text-xs" style="font-weight:700;color:var(--color-navy);">Semua Tiket &rarr;</a>
+          </div>
+          <div id="featuredTicketArea"></div>
+        </div>
+
+        <!-- Right: Open Campus Events + Recent History -->
+        <div class="sah-stack-lg">
+          <div class="sah-stack-md">
+            <div class="sah-row--between">
+              <h2 class="sah-h2">Event Terbuka Pilihan</h2>
+              <a href="../events/index.html" class="sah-text-xs" style="font-weight:700;color:var(--color-navy);">Jelajah Semua &rarr;</a>
+            </div>
+            <div id="recommendedEventsArea"></div>
+          </div>
+
+          <div class="sah-stack-md">
+            <h2 class="sah-h2">Riwayat Pendaftaran Terbaru</h2>
+            <div id="recentHistoryArea"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="sahFooter"></footer>
+
+  <script src="../../js/core/utils.js"></script>
+  <script src="../../js/core/api.js"></script>
+  <script src="../../js/components/ui.js"></script>
+  <script src="../../js/components/shell.js"></script>
+  <script src="../../js/pages/mahasiswa-dashboard.js"></script>
+</body>
+</html>

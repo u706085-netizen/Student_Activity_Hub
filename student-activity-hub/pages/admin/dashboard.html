@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin — Student Activity Hub (SAH) IBI Kosgoro 1957</title>
+  <link rel="icon" type="image/png" href="../../assets/img/logo-ibi-k57.png">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/layout.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/pages.css">
+</head>
+<body data-root="../..">
+  <div class="sah-app-shell">
+    <div class="sah-sidebar-backdrop" data-sah-sidebar-backdrop></div>
+
+    <!-- Admin Sidebar -->
+    <aside class="sah-sidebar" data-sah-sidebar aria-label="Navigasi administrator">
+      <div>
+        <div class="sah-sidebar__head">
+          <a href="../../index.html" class="sah-sidebar__brand">
+            <span class="sah-sidebar__logo-wrap">
+              <img src="../../assets/img/logo-ibi-k57.png" alt="Logo IBI Kosgoro 1957" style="width:28px;height:28px;object-fit:contain;">
+            </span>
+            <span>
+              <span class="sah-sidebar__title">Student Activity Hub</span><br>
+              <span class="sah-sidebar__role">Admin Kemahasiswaan</span>
+            </span>
+          </a>
+          <button type="button" class="sah-sidebar__close" data-sah-sidebar-close aria-label="Tutup menu">&times;</button>
+        </div>
+
+        <nav class="sah-sidebar__nav">
+          <div>
+            <p class="sah-sidebar__group-label">Administrasi</p>
+            <div class="sah-sidebar__list">
+              <button type="button" class="sah-sidebar__link is-active" data-admin-tab="overview">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                <span>Ringkasan Sistem</span>
+              </button>
+              <button type="button" class="sah-sidebar__link" data-admin-tab="events">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                <span>Manajemen Event</span>
+              </button>
+              <button type="button" class="sah-sidebar__link" data-admin-tab="committee">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                <span>Penugasan Panitia</span>
+              </button>
+              <button type="button" class="sah-sidebar__link" data-admin-tab="users">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                <span>Manajemen Pengguna</span>
+              </button>
+              <button type="button" class="sah-sidebar__link" data-admin-tab="logs">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                <span>Monitoring Kehadiran</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <p class="sah-sidebar__group-label">Portal & Akun</p>
+            <div class="sah-sidebar__list">
+              <a href="../panitia/dashboard.html" class="sah-sidebar__link">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/></svg>
+                <span>Validasi Gerbang</span>
+              </a>
+              <a href="../events/index.html" class="sah-sidebar__link">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <span>Daftar Event Publik</span>
+              </a>
+              <a href="../profile.html" class="sah-sidebar__link">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                <span>Profil Pengguna</span>
+              </a>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <div class="sah-sidebar__foot">
+        <p id="adminSidebarName" style="font-size:0.82rem;font-weight:700;color:#FFFFFF;"></p>
+        <p id="adminSidebarSub" style="font-size:0.72rem;color:var(--color-soft-blue);"></p>
+        <button type="button" data-sah-logout class="sah-btn sah-btn--secondary sah-btn--sm sah-btn--block" style="margin-top:6px;">
+          Keluar Sesi
+        </button>
+      </div>
+    </aside>
+
+    <!-- Workspace -->
+    <div class="sah-workspace">
+      <header class="sah-topbar">
+        <div class="sah-topbar__left">
+          <button type="button" class="sah-sidebar-trigger" data-sah-sidebar-open aria-expanded="false" aria-label="Buka navigasi admin">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div>
+            <h1 class="sah-h3">Dashboard Administrator</h1>
+            <p class="sah-text-xs sah-text-muted">Direktorat Kemahasiswaan &middot; IBI Kosgoro 1957</p>
+          </div>
+        </div>
+
+        <div class="sah-row">
+          <button type="button" id="btnRefreshAdmin" class="sah-btn sah-btn--secondary sah-btn--sm">Muat Ulang</button>
+          <button type="button" id="btnAdminNewEvent" class="sah-btn sah-btn--primary sah-btn--sm">+ Buat Event</button>
+        </div>
+      </header>
+
+      <main class="sah-workspace__content sah-stack-lg">
+        <!-- Tab 1: Overview -->
+        <section id="adminTabOverview" class="sah-stack-lg">
+          <div class="sah-grid-4">
+            <div class="sah-kpi-card">
+              <span class="sah-kpi-card__label">Event Aktif (ON)</span>
+              <span id="admKpiActive" class="sah-kpi-card__value">0</span>
+              <span class="sah-kpi-card__hint">Terbuka bagi mahasiswa</span>
+            </div>
+            <div class="sah-kpi-card">
+              <span class="sah-kpi-card__label">Menunggu Persetujuan</span>
+              <span id="admKpiPending" class="sah-kpi-card__value" style="color:var(--color-warning);">0</span>
+              <span class="sah-kpi-card__hint">Proposal dari panitia</span>
+            </div>
+            <div class="sah-kpi-card">
+              <span class="sah-kpi-card__label">Total Pengguna</span>
+              <span id="admKpiUsers" class="sah-kpi-card__value">0</span>
+              <span class="sah-kpi-card__hint">Mahasiswa, Panitia, Admin</span>
+            </div>
+            <div class="sah-kpi-card">
+              <span class="sah-kpi-card__label">Registrasi / Presensi</span>
+              <span id="admKpiRegCheckin" class="sah-kpi-card__value" style="color:var(--color-success-text);">0 / 0</span>
+              <span class="sah-kpi-card__hint">Terkonfirmasi / Check-in</span>
+            </div>
+          </div>
+
+          <div class="sah-split-7-5">
+            <div class="sah-card sah-card--pad-md sah-stack-md">
+              <div class="sah-row--between">
+                <div>
+                  <h2 class="sah-h2">Antrean Persetujuan & Agenda Terbaru</h2>
+                  <p class="sah-text-xs sah-text-muted">Setujui proposal panitia menjadi ON atau kelola penugasan</p>
+                </div>
+                <button type="button" class="sah-btn sah-btn--ghost sah-btn--sm" data-admin-jump="events">Semua Event &rarr;</button>
+              </div>
+              <div id="adminOverviewEvents"></div>
+            </div>
+
+            <div class="sah-card sah-card--pad-md sah-stack-md">
+              <div class="sah-row--between">
+                <div>
+                  <h2 class="sah-h2">Aktivitas Presensi Terkini</h2>
+                  <p class="sah-text-xs sah-text-muted">Log check-in gerbang terbaru</p>
+                </div>
+                <button type="button" class="sah-btn sah-btn--ghost sah-btn--sm" data-admin-jump="logs">Semua Log &rarr;</button>
+              </div>
+              <div id="adminOverviewLogs"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 2: Events Management -->
+        <section id="adminTabEvents" class="sah-stack-md is-hidden">
+          <div class="sah-card sah-card--pad-md sah-stack-md">
+            <div class="sah-toolbar">
+              <div class="sah-tabs" id="adminEventStatusTabs">
+                <button type="button" class="sah-tab is-active" data-evfilter="ALL">Semua</button>
+                <button type="button" class="sah-tab" data-evfilter="pending">Pending</button>
+                <button type="button" class="sah-tab" data-evfilter="on">Aktif (ON)</button>
+                <button type="button" class="sah-tab" data-evfilter="off">Ditutup (OFF)</button>
+              </div>
+              <button type="button" id="btnAdminNewEventTab" class="sah-btn sah-btn--primary sah-btn--sm">+ Tambah Event Baru</button>
+            </div>
+            <div id="adminEventsTableArea"></div>
+          </div>
+        </section>
+
+        <!-- Tab 3: Committee Assignment (BR-06) -->
+        <section id="adminTabCommittee" class="sah-stack-md is-hidden">
+          <div class="sah-card sah-card--pad-lg sah-stack-lg">
+            <div class="sah-row--between sah-row--wrap">
+              <div class="sah-stack-xs">
+                <span class="sah-kicker">Otorisasi Gerbang (BR-06)</span>
+                <h2 class="sah-h2">Penugasan Panitia per Event</h2>
+                <p class="sah-text-xs sah-text-muted">Panitia hanya dapat mengakses dan memvalidasi tiket pada event yang ditugaskan di sini.</p>
+              </div>
+              <select id="committeeEventSelect" class="sah-select" style="max-width:340px;"></select>
+            </div>
+
+            <div class="sah-split-7-5">
+              <div class="sah-stack-sm">
+                <h3 class="sah-h3">Panitia yang Ditugaskan</h3>
+                <div id="assignedCommitteeList"></div>
+              </div>
+
+              <form id="assignCommitteeForm" class="sah-card--subtle sah-card--pad-md sah-stack-sm">
+                <h3 class="sah-h3">Tambahkan Panitia ke Event</h3>
+                <div class="sah-field">
+                  <label for="committeeCandidateSelect" class="sah-label">Pilih Akun Panitia Aktif</label>
+                  <select id="committeeCandidateSelect" class="sah-select" required></select>
+                </div>
+                <button type="submit" id="btnAssignCommittee" class="sah-btn sah-btn--primary sah-btn--sm">Tugaskan Panitia</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 4: User Management -->
+        <section id="adminTabUsers" class="sah-stack-md is-hidden">
+          <div class="sah-card sah-card--pad-md sah-stack-md">
+            <div class="sah-toolbar">
+              <div class="sah-input-group" style="flex:1;max-width:340px;">
+                <svg class="sah-input-group__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <input type="search" id="adminUserSearchInput" class="sah-input sah-input--with-icon" placeholder="Cari nama, NIM/NIP, email...">
+              </div>
+
+              <div class="sah-row sah-row--wrap">
+                <div class="sah-tabs" id="adminUserRoleTabs">
+                  <button type="button" class="sah-tab is-active" data-rolefilter="">Semua</button>
+                  <button type="button" class="sah-tab" data-rolefilter="mahasiswa">Mahasiswa</button>
+                  <button type="button" class="sah-tab" data-rolefilter="panitia">Panitia</button>
+                  <button type="button" class="sah-tab" data-rolefilter="admin">Admin</button>
+                </div>
+                <button type="button" id="btnOpenNewUserModal" class="sah-btn sah-btn--primary sah-btn--sm">+ Tambah Pengguna</button>
+              </div>
+            </div>
+            <div id="adminUsersTableArea"></div>
+          </div>
+        </section>
+
+        <!-- Tab 5: Attendance Monitoring -->
+        <section id="adminTabLogs" class="sah-stack-md is-hidden">
+          <div class="sah-card sah-card--pad-md sah-stack-md">
+            <div class="sah-row--between sah-row--wrap">
+              <div>
+                <h2 class="sah-h2">Log Kehadiran Seluruh Event</h2>
+                <p class="sah-text-xs sah-text-muted">Rekam jejak presensi terverifikasi dari tabel attendances</p>
+              </div>
+              <button type="button" id="btnExportAdminLogs" class="sah-btn sah-btn--secondary sah-btn--sm">Ekspor Log CSV</button>
+            </div>
+            <div id="adminAllLogsArea"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal: Create / Edit Event -->
+  <div id="adminEventModal" class="sah-modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="adminEventModalTitle">
+    <div class="sah-modal">
+      <div class="sah-modal__head">
+        <div>
+          <span class="sah-kicker">Pengelolaan Event</span>
+          <h2 id="adminEventModalTitle" class="sah-h3">Buat Event Baru</h2>
+        </div>
+        <button type="button" id="btnCloseAdminEventModal" class="sah-btn sah-btn--ghost sah-btn--sm">&times;</button>
+      </div>
+      <form id="adminEventForm" class="sah-modal__body sah-stack-sm" novalidate>
+        <input type="hidden" id="admEvId" value="">
+        <div class="sah-field">
+          <label for="admEvTitle" class="sah-label">Judul Event *</label>
+          <input type="text" id="admEvTitle" class="sah-input" required>
+        </div>
+        <div class="sah-grid-2">
+          <div class="sah-field">
+            <label for="admEvCategory" class="sah-label">Kategori *</label>
+            <select id="admEvCategory" class="sah-select" required>
+              <option value="Akademik & Teknologi">Akademik & Teknologi</option>
+              <option value="Seminar & Riset">Seminar & Riset</option>
+              <option value="Kewirausahaan">Kewirausahaan</option>
+              <option value="Seni & Budaya">Seni & Budaya</option>
+              <option value="Organisasi & Kepemimpinan">Organisasi & Kepemimpinan</option>
+              <option value="Olahraga">Olahraga</option>
+            </select>
+          </div>
+          <div class="sah-field">
+            <label for="admEvOrganizer" class="sah-label">Penyelenggara *</label>
+            <input type="text" id="admEvOrganizer" class="sah-input" required>
+          </div>
+        </div>
+        <div class="sah-grid-3">
+          <div class="sah-field">
+            <label for="admEvDate" class="sah-label">Tanggal *</label>
+            <input type="date" id="admEvDate" class="sah-input" required>
+          </div>
+          <div class="sah-field">
+            <label for="admEvStart" class="sah-label">Jam Mulai *</label>
+            <input type="time" id="admEvStart" class="sah-input" required>
+          </div>
+          <div class="sah-field">
+            <label for="admEvEnd" class="sah-label">Jam Selesai *</label>
+            <input type="time" id="admEvEnd" class="sah-input" required>
+          </div>
+        </div>
+        <div class="sah-grid-2">
+          <div class="sah-field">
+            <label for="admEvLocation" class="sah-label">Lokasi *</label>
+            <input type="text" id="admEvLocation" class="sah-input" required>
+          </div>
+          <div class="sah-field">
+            <label for="admEvQuota" class="sah-label">Kuota *</label>
+            <input type="number" id="admEvQuota" class="sah-input" required min="1" max="50000">
+          </div>
+        </div>
+        <div class="sah-grid-2">
+          <div class="sah-field">
+            <label for="admEvSkk" class="sah-label">Poin SKK</label>
+            <input type="text" id="admEvSkk" class="sah-input" value="+2 Poin SKK">
+          </div>
+          <div class="sah-field">
+            <label for="admEvBanner" class="sah-label">URL Poster <span class="sah-label__hint">Opsional</span></label>
+            <input type="url" id="admEvBanner" class="sah-input" placeholder="https://...">
+          </div>
+        </div>
+        <div class="sah-field">
+          <label for="admEvDesc" class="sah-label">Deskripsi *</label>
+          <textarea id="admEvDesc" class="sah-textarea" required></textarea>
+        </div>
+        <div class="sah-modal__foot" style="margin:0 -24px -24px;">
+          <button type="button" id="btnCancelAdminEvent" class="sah-btn sah-btn--secondary sah-btn--sm">Batal</button>
+          <button type="submit" id="btnSaveAdminEvent" class="sah-btn sah-btn--primary sah-btn--sm">Simpan Event</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Create / Edit User -->
+  <div id="adminUserModal" class="sah-modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="adminUserModalTitle">
+    <div class="sah-modal">
+      <div class="sah-modal__head">
+        <div>
+          <span class="sah-kicker">Manajemen Akun</span>
+          <h2 id="adminUserModalTitle" class="sah-h3">Tambah Pengguna Baru</h2>
+        </div>
+        <button type="button" id="btnCloseAdminUserModal" class="sah-btn sah-btn--ghost sah-btn--sm">&times;</button>
+      </div>
+      <form id="adminUserForm" class="sah-modal__body sah-stack-sm" novalidate>
+        <input type="hidden" id="admUserEditId" value="">
+        <div class="sah-field">
+          <label for="admUserName" class="sah-label">Nama Lengkap *</label>
+          <input type="text" id="admUserName" class="sah-input" required>
+        </div>
+        <div class="sah-grid-2" id="admUserCredRow">
+          <div class="sah-field">
+            <label for="admUserNim" class="sah-label">NIM / NIP *</label>
+            <input type="text" id="admUserNim" class="sah-input" required>
+          </div>
+          <div class="sah-field">
+            <label for="admUserEmail" class="sah-label">Email Kampus *</label>
+            <input type="email" id="admUserEmail" class="sah-input" required>
+          </div>
+        </div>
+        <div class="sah-grid-2">
+          <div class="sah-field">
+            <label for="admUserRole" class="sah-label">Role *</label>
+            <select id="admUserRole" class="sah-select" required>
+              <option value="mahasiswa">Mahasiswa</option>
+              <option value="panitia">Panitia Event</option>
+              <option value="admin">Administrator</option>
+            </select>
+          </div>
+          <div class="sah-field">
+            <label for="admUserProdi" class="sah-label">Program Studi / Unit</label>
+            <input type="text" id="admUserProdi" class="sah-input" value="Sistem Informasi">
+          </div>
+        </div>
+        <div class="sah-grid-2">
+          <div class="sah-field">
+            <label for="admUserPhone" class="sah-label">No. Telepon</label>
+            <input type="tel" id="admUserPhone" class="sah-input">
+          </div>
+          <div class="sah-field is-hidden" id="admUserActiveField">
+            <label for="admUserActive" class="sah-label">Status Akun</label>
+            <select id="admUserActive" class="sah-select">
+              <option value="true">Aktif</option>
+              <option value="false">Nonaktif</option>
+            </select>
+          </div>
+          <div class="sah-field" id="admUserPasswordField">
+            <label for="admUserPassword" class="sah-label">Kata Sandi Awal * <span class="sah-label__hint">Min. 8 karakter</span></label>
+            <input type="password" id="admUserPassword" class="sah-input" minlength="8">
+          </div>
+        </div>
+        <div class="sah-modal__foot" style="margin:0 -24px -24px;">
+          <button type="button" id="btnCancelAdminUser" class="sah-btn sah-btn--secondary sah-btn--sm">Batal</button>
+          <button type="submit" id="btnSaveAdminUser" class="sah-btn sah-btn--primary sah-btn--sm">Simpan Pengguna</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Event Registrations Viewer -->
+  <div id="adminRegModal" class="sah-modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="adminRegModalTitle">
+    <div class="sah-modal" style="max-width:760px;">
+      <div class="sah-modal__head">
+        <div>
+          <span class="sah-kicker">Daftar Peserta Event</span>
+          <h2 id="adminRegModalTitle" class="sah-h3">Peserta Terdaftar</h2>
+        </div>
+        <button type="button" id="btnCloseAdminRegModal" class="sah-btn sah-btn--ghost sah-btn--sm">&times;</button>
+      </div>
+      <div id="adminRegModalBody" class="sah-modal__body"></div>
+      <div class="sah-modal__foot">
+        <button type="button" id="btnOkAdminRegModal" class="sah-btn sah-btn--secondary sah-btn--sm">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../js/core/utils.js"></script>
+  <script src="../../js/core/api.js"></script>
+  <script src="../../js/components/ui.js"></script>
+  <script src="../../js/components/shell.js"></script>
+  <script src="../../js/pages/admin-dashboard.js"></script>
+</body>
+</html>

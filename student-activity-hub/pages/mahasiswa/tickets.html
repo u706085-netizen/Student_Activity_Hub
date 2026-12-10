@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiket Saya — Student Activity Hub (SAH) IBI Kosgoro 1957</title>
+  <link rel="icon" type="image/png" href="../../assets/img/logo-ibi-k57.png">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/layout.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/pages.css">
+</head>
+<body class="sah-page" data-root="../..">
+  <header id="sahHeader"></header>
+
+  <main class="sah-main">
+    <div class="sah-container sah-stack-lg">
+      <div class="sah-page-head">
+        <div class="sah-stack-xs">
+          <span class="sah-kicker">Dompet E-Ticket Mahasiswa</span>
+          <h1 class="sah-h1">Tiket Saya</h1>
+          <p class="sah-text-sm sah-text-muted">Tunjukkan kode tiket unik Anda kepada panitia di pintu masuk acara untuk verifikasi presensi.</p>
+        </div>
+        <div class="sah-row sah-row--wrap sah-no-print">
+          <button type="button" id="btnPrintTickets" class="sah-btn sah-btn--secondary sah-btn--sm">Cetak Tiket</button>
+          <a href="../events/index.html" class="sah-btn sah-btn--primary sah-btn--sm">+ Daftar Event Baru</a>
+        </div>
+      </div>
+
+      <!-- Status Filter Tabs -->
+      <div class="sah-row--between sah-row--wrap sah-no-print">
+        <div class="sah-tabs" id="ticketStatusTabs" role="tablist" aria-label="Filter status tiket">
+          <button type="button" class="sah-tab is-active" data-status="all">Semua</button>
+          <button type="button" class="sah-tab" data-status="active">Tiket Aktif</button>
+          <button type="button" class="sah-tab" data-status="used">Sudah Check-in</button>
+          <button type="button" class="sah-tab" data-status="cancelled">Dibatalkan</button>
+        </div>
+        <span id="ticketsSummaryCount" class="sah-text-xs sah-text-muted" style="font-weight:600;"></span>
+      </div>
+
+      <div id="ticketsContainer"></div>
+    </div>
+  </main>
+
+  <!-- Cancel Confirmation Modal -->
+  <div id="cancelTicketModal" class="sah-modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="cancelModalTitle">
+    <div class="sah-modal sah-modal--sm">
+      <div class="sah-modal__head">
+        <h2 id="cancelModalTitle" class="sah-h3">Batalkan Pendaftaran Tiket?</h2>
+        <button type="button" id="btnCloseCancelModal" class="sah-btn sah-btn--ghost sah-btn--sm" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="sah-modal__body sah-stack-sm">
+        <p class="sah-text-sm sah-text-muted">
+          Anda akan membatalkan tiket <strong id="cancelTargetCode" class="sah-mono"></strong> untuk acara <strong id="cancelTargetTitle"></strong>. Kursi akan dikembalikan untuk mahasiswa lain.
+        </p>
+      </div>
+      <div class="sah-modal__foot">
+        <button type="button" id="btnCancelModalBack" class="sah-btn sah-btn--secondary sah-btn--sm">Pertahankan Tiket</button>
+        <button type="button" id="btnConfirmCancelTicket" class="sah-btn sah-btn--danger sah-btn--sm">Ya, Batalkan Tiket</button>
+      </div>
+    </div>
+  </div>
+
+  <footer id="sahFooter"></footer>
+
+  <script src="../../js/core/utils.js"></script>
+  <script src="../../js/core/api.js"></script>
+  <script src="../../js/components/ui.js"></script>
+  <script src="../../js/components/shell.js"></script>
+  <script src="../../js/pages/my-tickets.js"></script>
+</body>
+</html>
