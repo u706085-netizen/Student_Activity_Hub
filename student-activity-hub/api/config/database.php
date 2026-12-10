@@ -17,6 +17,7 @@ class Database {
         self::loadEnv(__DIR__ . '/../../.env');
         $timezone = getenv('APP_TIMEZONE') ?: 'Asia/Jakarta';
         date_default_timezone_set($timezone);
+        ini_set('display_errors', '0');
 
         if (class_exists('JWT')) {
             $jwtSecret = getenv('JWT_SECRET');
@@ -44,6 +45,7 @@ class Database {
         $dbname = getenv('DB_NAME') ?: 'postgres';
         $user = getenv('DB_USER') ?: 'postgres';
         $pass = getenv('DB_PASS') ?: (getenv('DB_PASSWORD') ?: '');
+        $pass = trim((string)$pass, " \t\n\r\0\x0B\"'");
         $sslmode = getenv('DB_SSLMODE') ?: 'require';
 
         $databaseUrl = getenv('DATABASE_URL');
