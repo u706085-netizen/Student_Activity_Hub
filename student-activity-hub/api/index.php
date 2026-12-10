@@ -6,6 +6,7 @@
  */
 
 require_once __DIR__ . '/helpers/response.php';
+registerJsonApiSafetyHandlers();
 require_once __DIR__ . '/helpers/supabase_auth.php';
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/middleware/auth.php';
@@ -211,7 +212,7 @@ if ($path === '/auth/register' && $method === 'POST') {
     $prodi = trim((string)($body['prodi'] ?? 'Sistem Informasi'));
     $phone = trim((string)($body['phone'] ?? ''));
 
-    if ($name === '' || $nim === '' || $email === '' || $password === '') {
+    if ($name === '' || $nim === '' || $email === '' || trim($password) === '') {
         sendError('Nama lengkap, NIM, email kampus, dan kata sandi wajib diisi.', 400);
     }
 
@@ -224,17 +225,21 @@ if ($path === '/auth/register' && $method === 'POST') {
     }
 
     $db = Database::getConnection();
-    $check = $db->prepare("SELECT id FROM public.profiles WHERE LOWER(email) = LOWER(:email) OR nim_nip = :nim LIMIT 1");
+    $check = $db->prepare("SELECT id, email, nim_nip FROM public.profiles WHERE LOWER(email) = LOWER(:email) OR nim_nip = :nim LIMIT 1");
     $check->execute(['email' => $email, 'nim' => $nim]);
-    if ($check->fetch()) {
-        sendError('Email atau NIM sudah terdaftar dalam sistem.', 409);
-    }
-
-    if (SupabaseAuth::findAuthUserByEmail($email)) {
-        sendError('Email sudah terdaftar di layanan autentikasi.', 409);
+    $existingProfile = $check->fetch();
+    if ($existingProfile) {
+        $dupMsg = strtolower((string)$existingProfile['email']) === $email
+            ? 'Email sudah terdaftar dalam sistem.'
+            : 'NIM sudah terdaftar dalam sistem.';
+        sendError($dupMsg, 409);
     }
 
     try {
+        if (SupabaseAuth::findAuthUserByEmail($email)) {
+            sendError('Email sudah terdaftar di layanan autentikasi.', 409);
+        }
+
         $createRes = SupabaseAuth::adminCreateUser([
             'email' => $email,
             'password' => $password,
@@ -246,17 +251,24 @@ if ($path === '/auth/register' && $method === 'POST') {
             ],
         ]);
     } catch (RuntimeException $e) {
-        sendError($e->getMessage(), 500);
+        sendError($e->getMessage(), 502);
     }
 
     if ($createRes['status'] < 200 || $createRes['status'] >= 300 || empty($createRes['data']['id'])) {
-        $msg = $createRes['data']['msg'] ?? $createRes['data']['message'] ?? 'Gagal mendaftarkan akun di Supabase Auth.';
-        sendError((string)$msg, 400);
+        $rawErr = (string)($createRes['data']['msg'] ?? $createRes['data']['message'] ?? $createRes['data']['error_description'] ?? '');
+        $errCode = (string)($createRes['data']['error_code'] ?? '');
+        if ($errCode === 'email_exists' || stripos($rawErr, 'already been registered') !== false) {
+            sendError('Email sudah terdaftar di layanan autentikasi.', 409);
+        }
+        if (stripos($rawErr, 'not allowed') !== false || $createRes['status'] === 401 || $createRes['status'] === 403) {
+            sendError('Konfigurasi autentikasi server belum memiliki izin admin (periksa SUPABASE_SERVICE_ROLE_KEY).', 500);
+        }
+        sendError($rawErr !== '' ? $rawErr : 'Gagal mendaftarkan akun di Supabase Auth.', 400);
     }
 
-    $newUserId = $createRes['data']['id'];
+    $newUserId = (string)$createRes['data']['id'];
 
-    // Pastikan row profiles tersinkronisasi dengan role = 'mahasiswa' (trigger juga sudah membuatkannya)
+    // Pastikan row public.profiles terbuat valid dengan role = 'mahasiswa'
     try {
         $syncStmt = $db->prepare("
             INSERT INTO public.profiles (id, name, nim_nip, email, role, prodi, phone, is_active)
@@ -264,8 +276,10 @@ if ($path === '/auth/register' && $method === 'POST') {
             ON CONFLICT (id) DO UPDATE
             SET name = EXCLUDED.name,
                 nim_nip = EXCLUDED.nim_nip,
+                role = 'mahasiswa',
                 prodi = EXCLUDED.prodi,
                 phone = EXCLUDED.phone,
+                is_active = TRUE,
                 updated_at = NOW()
         ");
         $syncStmt->execute([
@@ -276,16 +290,36 @@ if ($path === '/auth/register' && $method === 'POST') {
             'prodi' => $prodi !== '' ? $prodi : 'Sistem Informasi',
             'phone' => $phone !== '' ? $phone : null,
         ]);
-    } catch (PDOException $e) {
-        SupabaseAuth::adminDeleteUser($newUserId);
-        sendError('Gagal menyimpan profil mahasiswa: NIM atau email sudah digunakan.', 409);
+
+        $profile = fetchLiveProfileById($newUserId);
+        if (!$profile || $profile['role'] !== 'mahasiswa') {
+            throw new RuntimeException('Verifikasi profil mahasiswa setelah pendaftaran gagal.');
+        }
+    } catch (Throwable $e) {
+        try {
+            SupabaseAuth::adminDeleteUser($newUserId);
+        } catch (Throwable) {
+            // Abaikan error rollback agar error utama tetap dikirim ke klien
+        }
+        if ($e instanceof PDOException && ($e->getCode() === '23505')) {
+            sendError('NIM atau email sudah terdaftar dalam sistem.', 409);
+        }
+        sendError('Gagal membuat profil mahasiswa di database. Pendaftaran dibatalkan.', 500);
     }
 
-    $signIn = SupabaseAuth::signInWithPassword($email, $password);
-    $profile = fetchLiveProfileById($newUserId);
+    // Dapatkan session token Supabase Auth asli untuk user baru
+    try {
+        $signIn = SupabaseAuth::signInWithPassword($email, $password);
+    } catch (RuntimeException $e) {
+        sendError('Akun berhasil dibuat, namun gagal memulai sesi login otomatis: ' . $e->getMessage(), 502);
+    }
+
+    if ($signIn['status'] < 200 || $signIn['status'] >= 300 || empty($signIn['data']['access_token'])) {
+        sendError('Akun dan profil berhasil dibuat, namun gagal membuat token sesi Supabase Auth. Silakan login manual.', 500);
+    }
 
     sendSuccess('Akun mahasiswa berhasil didaftarkan.', [
-        'token' => $signIn['data']['access_token'] ?? null,
+        'token' => $signIn['data']['access_token'],
         'refresh_token' => $signIn['data']['refresh_token'] ?? null,
         'user' => sanitizeUserOutput($profile),
     ], 201);
